@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a2510a-f218-7f82-b7d5-ec8aec6206db"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"Lo dejamos implementado y probado, pero **sin integrar ni activar**. Falta la aprobación de la excepción empresarial y la revisión visual.\n\n¿Ya tienes la respuesta del administrador sobre el ADR, o quieres revisar algún detalle de las aprobaciones?"}}
+{"type":"turn.completed","usage":{"input_tokens":5009742,"cached_input_tokens":4751104,"cache_write_input_tokens":0,"output_tokens":42215,"reasoning_output_tokens":8798}}

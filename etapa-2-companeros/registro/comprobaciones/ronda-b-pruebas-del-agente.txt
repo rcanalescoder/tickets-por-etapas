@@ -1,0 +1,12 @@
+> node --test
+
+✔ Acceso, separación de cuentas, administración, importación y persistencia (648.570958ms)
+✔ Alta y recuperación de cuentas sin contraseñas en claro (500.510084ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1257.332208

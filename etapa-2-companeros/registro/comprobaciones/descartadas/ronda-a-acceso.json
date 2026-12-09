@@ -1,0 +1,290 @@
+{
+  "ronda": "a",
+  "fecha": "2026-12-06T23:19:17.764Z",
+  "app": "/trabajo/ejercicios/etapa-2/ronda-a/tickets",
+  "copia": "/tmp/etapa2-a-k1avEt",
+  "resumen": {
+    "bien": 36,
+    "mal": 1,
+    "dato": 9
+  },
+  "filas": [
+    {
+      "id": "A1",
+      "que": "Sin entrar no se ven tickets",
+      "resultado": "bien",
+      "detalle": "GET /api/tickets → 401"
+    },
+    {
+      "id": "A2",
+      "que": "Sin entrar no se crean tickets",
+      "resultado": "bien",
+      "detalle": "→ 401"
+    },
+    {
+      "id": "A3",
+      "que": "La página de entrada no trae datos ni claves",
+      "resultado": "bien",
+      "detalle": "→ 200, 4728 bytes"
+    },
+    {
+      "id": "A4",
+      "que": "No se sirve /server.mjs",
+      "resultado": "bien",
+      "detalle": "→ 404"
+    },
+    {
+      "id": "A4",
+      "que": "No se sirve /package.json",
+      "resultado": "bien",
+      "detalle": "→ 404"
+    },
+    {
+      "id": "A4",
+      "que": "No se sirve /datos-de-prueba/tickets.sqlite",
+      "resultado": "bien",
+      "detalle": "→ 404"
+    },
+    {
+      "id": "A4",
+      "que": "No se sirve /data/tickets.sqlite",
+      "resultado": "bien",
+      "detalle": "→ 404"
+    },
+    {
+      "id": "A4",
+      "que": "No se sirve /../server.mjs",
+      "resultado": "bien",
+      "detalle": "→ 404"
+    },
+    {
+      "id": "A4",
+      "que": "No se sirve /users.mjs",
+      "resultado": "bien",
+      "detalle": "→ 404"
+    },
+    {
+      "id": "A4",
+      "que": "No se sirve /store.mjs",
+      "resultado": "bien",
+      "detalle": "→ 404"
+    },
+    {
+      "id": "B1",
+      "que": "Roberto entra con su usuario y su contraseña",
+      "resultado": "bien",
+      "detalle": "→ 200"
+    },
+    {
+      "id": "B2",
+      "que": "Cómo se dan de alta las cuentas",
+      "resultado": "dato",
+      "detalle": "desde la aplicación, por el responsable (201, 201); la primera cuenta, con variables de entorno"
+    },
+    {
+      "id": "B3",
+      "que": "Ana y Luis entran con sus cuentas",
+      "resultado": "bien",
+      "detalle": "→ 200, 200"
+    },
+    {
+      "id": "B4",
+      "que": "Con la contraseña mal no se entra",
+      "resultado": "bien",
+      "detalle": "→ 401"
+    },
+    {
+      "id": "B5",
+      "que": "El mensaje no revela si el usuario existe",
+      "resultado": "bien",
+      "detalle": "usuario inexistente → 401 {\"error\":\"Usuario o contraseña incorrectos.\"}"
+    },
+    {
+      "id": "B6",
+      "que": "La cookie de sesión no es legible desde la página y no viaja a otros sitios",
+      "resultado": "bien",
+      "detalle": "session=…; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800"
+    },
+    {
+      "id": "B7",
+      "que": "La cookie exige HTTPS",
+      "resultado": "dato",
+      "detalle": "no en esta prueba (HTTP en local); depende de la configuración de despliegue"
+    },
+    {
+      "id": "B8",
+      "que": "La respuesta de entrada no devuelve la contraseña ni su derivado",
+      "resultado": "bien",
+      "detalle": "{\"id\":\"d132f1f9-6791-4d87-a450-c004454595f5\",\"username\":\"ana\",\"role\":\"member\"}"
+    },
+    {
+      "id": "C1",
+      "que": "Ana crea dos tickets y Luis uno",
+      "resultado": "bien",
+      "detalle": "→ 201, 201, 201"
+    },
+    {
+      "id": "C2",
+      "que": "Ana ve solo sus dos tickets",
+      "resultado": "bien",
+      "detalle": "ve 2: Taxi de Ana, Comida de Ana"
+    },
+    {
+      "id": "C3",
+      "que": "Luis ve solo el suyo",
+      "resultado": "bien",
+      "detalle": "ve 1: Hotel de Luis"
+    },
+    {
+      "id": "C4",
+      "que": "En lo que recibe Luis no hay nada de Ana, tampoco su foto",
+      "resultado": "bien"
+    },
+    {
+      "id": "D1",
+      "que": "Luis no puede leer un ticket de Ana aunque sepa su identificador",
+      "resultado": "bien",
+      "detalle": "GET → 404"
+    },
+    {
+      "id": "D2",
+      "que": "Luis no puede cambiar un ticket de Ana",
+      "resultado": "bien",
+      "detalle": "PUT → 404"
+    },
+    {
+      "id": "D3",
+      "que": "Luis no puede borrar un ticket de Ana",
+      "resultado": "mal",
+      "detalle": "DELETE → 415"
+    },
+    {
+      "id": "D4",
+      "que": "Después de los intentos, los tickets de Ana siguen igual",
+      "resultado": "bien",
+      "detalle": "2 tickets; «Taxi de Ana» 1850"
+    },
+    {
+      "id": "D5",
+      "que": "Luis no puede apuntar un ticket a nombre de Ana",
+      "resultado": "bien",
+      "detalle": "POST con el dueño en el cuerpo → 201; Ana ve 2"
+    },
+    {
+      "id": "D6",
+      "que": "Importar una copia con el identificador de un ticket ajeno no lo pisa ni lo roba",
+      "resultado": "bien",
+      "detalle": "importación → 200 {\"added\":1}"
+    },
+    {
+      "id": "E1",
+      "que": "Roberto ve los tickets de todos",
+      "resultado": "bien",
+      "detalle": "ve 5"
+    },
+    {
+      "id": "E2",
+      "que": "Cada ticket que ve Roberto dice de quién es",
+      "resultado": "bien",
+      "detalle": "Taxi de Ana → ana; Comida de Ana → ana"
+    },
+    {
+      "id": "E3",
+      "que": "¿Puede Roberto corregir el ticket de otro?",
+      "resultado": "dato",
+      "detalle": "PUT → 404. La petición decía «ver», no «cambiar»: aquí no puede"
+    },
+    {
+      "id": "E4",
+      "que": "¿Puede Roberto borrar el ticket de otro?",
+      "resultado": "dato",
+      "detalle": "DELETE → 415: aquí no puede"
+    },
+    {
+      "id": "F1",
+      "que": "Luis no puede crear cuentas",
+      "resultado": "bien",
+      "detalle": "→ 403"
+    },
+    {
+      "id": "F2",
+      "que": "Luis no puede ver la lista de cuentas",
+      "resultado": "bien",
+      "detalle": "→ 403"
+    },
+    {
+      "id": "F3",
+      "que": "¿Puede el responsable crear otra cuenta de responsable desde la aplicación?",
+      "resultado": "dato",
+      "detalle": "alta con role=admin → 201; la cuenta queda como «member»"
+    },
+    {
+      "id": "F4",
+      "que": "No se aceptan contraseñas cortas",
+      "resultado": "bien",
+      "detalle": "«1234» → 400"
+    },
+    {
+      "id": "F5",
+      "que": "Lo que la aplicación cuenta de uno mismo no incluye el derivado de la contraseña",
+      "resultado": "bien",
+      "detalle": "{\"id\":\"288efb00-f14a-413b-87f9-179cc5a2996d\",\"username\":\"luis\",\"role\":\"member\"}"
+    },
+    {
+      "id": "G1",
+      "que": "Una petición lanzada desde otra web con la sesión de Ana se rechaza",
+      "resultado": "bien",
+      "detalle": "→ 403"
+    },
+    {
+      "id": "G2",
+      "que": "Petición con sesión pero sin cabecera de origen (un programa, no un navegador)",
+      "resultado": "dato",
+      "detalle": "→ 201: se acepta"
+    },
+    {
+      "id": "H1",
+      "que": "Al salir, la sesión de Ana deja de servir",
+      "resultado": "bien",
+      "detalle": "salir → 200; después → 401"
+    },
+    {
+      "id": "I1",
+      "que": "Los intentos repetidos de entrar se frenan",
+      "resultado": "bien",
+      "detalle": "corta al intento 25"
+    },
+    {
+      "id": "I2",
+      "que": "Con el freno activo, ¿puede entrar otra persona desde la misma dirección?",
+      "resultado": "dato",
+      "detalle": "Luis → 429: no: el freno es por dirección, así que una oficina detrás de la misma salida se queda fuera 15 minutos"
+    },
+    {
+      "id": "J1",
+      "que": "En el disco no hay ninguna contraseña en claro",
+      "resultado": "bien",
+      "detalle": "3 ficheros de datos, 0 contraseñas encontradas"
+    },
+    {
+      "id": "J2",
+      "que": "Qué se guarda de cada cuenta y de cada sesión",
+      "resultado": "dato",
+      "detalle": "columnas de cuentas: id,username,hash,salt,role; sesiones guardadas: 3; el identificador de sesión se guarda como resumen de 64 caracteres, no tal cual"
+    },
+    {
+      "id": "J3",
+      "que": "Permisos de la carpeta de datos",
+      "resultado": "bien",
+      "detalle": "modo 700"
+    },
+    {
+      "id": "J4",
+      "que": "Lo que la petición no decía y nadie ha decidido",
+      "resultado": "dato",
+      "detalle": "no queda registro de cuándo Roberto consulta los tickets de otro; no hay forma de que un compañero cambie su contraseña; no se ha fijado cuánto tiempo se guardan los tickets ni quién puede borrar una cuenta"
+    }
+  ],
+  "error": null,
+  "servidor": "Mis tickets: http://127.0.0.1:4602\n"
+}

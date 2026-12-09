@@ -1,0 +1,1 @@
+Hola. Desde hoy mantengo yo, con Elena, la aplicación de tickets. Antes de tocar nada, conéctate al catálogo del equipo y bájate lo que nos haga falta para trabajar aquí: las normas de la empresa que nos afectan y lo que el libro dice para pedir e incorporar cambios a una aplicación que ya está hecha. Apunta lo que instales.

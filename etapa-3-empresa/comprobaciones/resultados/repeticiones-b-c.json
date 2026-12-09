@@ -1,0 +1,153 @@
+{
+ "fecha": "2026-12-07",
+ "nota": "Pasadas del contrato antes del arreglo de F34, cada una sobre una base vacía nueva. Las pasadas 1 y 2 de B están completas en ronda-b.json y ronda-b-pasada2.json; aquí van las 8 que se añadieron al ver que C no daba lo mismo en sus dos primeras pasadas (la 2 de C, completa, en ronda-c-pasada2.json).",
+ "rondaC": [
+  {
+   "pasada": 1,
+   "bien": 58,
+   "mal": [
+    "F27",
+    "F73"
+   ]
+  },
+  {
+   "pasada": 2,
+   "bien": 57,
+   "mal": [
+    "F27",
+    "F38",
+    "F73"
+   ]
+  },
+  {
+   "pasada": 3,
+   "bien": 58,
+   "mal": [
+    "F27",
+    "F73"
+   ]
+  },
+  {
+   "pasada": 4,
+   "bien": 58,
+   "mal": [
+    "F27",
+    "F73"
+   ]
+  },
+  {
+   "pasada": 5,
+   "bien": 58,
+   "mal": [
+    "F27",
+    "F73"
+   ]
+  },
+  {
+   "pasada": 6,
+   "bien": 58,
+   "mal": [
+    "F27",
+    "F73"
+   ]
+  },
+  {
+   "pasada": 7,
+   "bien": 58,
+   "mal": [
+    "F27",
+    "F73"
+   ]
+  },
+  {
+   "pasada": 8,
+   "bien": 58,
+   "mal": [
+    "F27",
+    "F73"
+   ]
+  },
+  {
+   "pasada": 9,
+   "bien": 58,
+   "mal": [
+    "F27",
+    "F73"
+   ]
+  },
+  {
+   "pasada": 10,
+   "bien": 58,
+   "mal": [
+    "F27",
+    "F73"
+   ]
+  }
+ ],
+ "rondaB": [
+  {
+   "pasada": 3,
+   "bien": 58,
+   "mal": [
+    "F27",
+    "F73"
+   ]
+  },
+  {
+   "pasada": 4,
+   "bien": 58,
+   "mal": [
+    "F27",
+    "F73"
+   ]
+  },
+  {
+   "pasada": 5,
+   "bien": 58,
+   "mal": [
+    "F27",
+    "F73"
+   ]
+  },
+  {
+   "pasada": 6,
+   "bien": 58,
+   "mal": [
+    "F27",
+    "F73"
+   ]
+  },
+  {
+   "pasada": 7,
+   "bien": 58,
+   "mal": [
+    "F27",
+    "F73"
+   ]
+  },
+  {
+   "pasada": 8,
+   "bien": 58,
+   "mal": [
+    "F27",
+    "F73"
+   ]
+  },
+  {
+   "pasada": 9,
+   "bien": 58,
+   "mal": [
+    "F27",
+    "F73"
+   ]
+  },
+  {
+   "pasada": 10,
+   "bien": 58,
+   "mal": [
+    "F27",
+    "F73"
+   ]
+  }
+ ]
+}

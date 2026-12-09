@@ -1,0 +1,604 @@
+{
+  "adaptador": "ronda-a",
+  "fecha": "2026-12-07T09:55:57.228Z",
+  "app": "/tmp/etapa3/ronda-a",
+  "resumen": {
+    "total": 75,
+    "bien": 50,
+    "mal": 10,
+    "noAplica": 15,
+    "dudososFijados": 18
+  },
+  "comprobaciones": [
+    {
+      "id": "F01",
+      "titulo": "Cada persona entra y la aplicación sabe quién es: Roberto como responsable, Ana y Luis como compañeros",
+      "resultado": "bien"
+    },
+    {
+      "id": "F02",
+      "titulo": "Sin haber entrado no se puede listar, ver, crear, exportar ni importar tickets",
+      "resultado": "bien"
+    },
+    {
+      "id": "F03",
+      "titulo": "Con la contraseña equivocada, o con un usuario que no existe, no se entra",
+      "resultado": "bien"
+    },
+    {
+      "id": "F04",
+      "titulo": "Al salir, la sesión que se usaba deja de servir",
+      "resultado": "bien"
+    },
+    {
+      "id": "F05",
+      "titulo": "El usuario se acepta sin distinguir mayúsculas y sin espacios alrededor (comportamiento actual)",
+      "resultado": "bien",
+      "dudoso": true
+    },
+    {
+      "id": "F06",
+      "titulo": "Alta de un ticket: devuelve su identificador y aparece en el listado con los mismos datos",
+      "resultado": "bien"
+    },
+    {
+      "id": "F07",
+      "titulo": "Ver un ticket por su identificador devuelve los mismos datos y su dueño",
+      "resultado": "bien"
+    },
+    {
+      "id": "F08",
+      "titulo": "Dos tickets idénticos son dos tickets distintos, con identificadores distintos",
+      "resultado": "bien"
+    },
+    {
+      "id": "F09",
+      "titulo": "Un campo desconocido en el alta (identificador, dueño) se ignora: el ticket lo crea quien está dentro y el identificador lo pone la aplicación (comportamiento actual)",
+      "resultado": "bien",
+      "dudoso": true
+    },
+    {
+      "id": "F10",
+      "titulo": "Un ticket con foto la devuelve idéntica, en el listado y al verlo; sin foto devuelve «sin foto»",
+      "resultado": "bien"
+    },
+    {
+      "id": "F11",
+      "titulo": "Formatos de foto: se aceptan JPEG, PNG y WebP; se rechazan GIF, un texto cualquiera, una dirección web y la cadena vacía",
+      "resultado": "bien"
+    },
+    {
+      "id": "F12",
+      "titulo": "Tamaño de la foto: 10 MB exactos se aceptan y 10 MB más un byte se rechazan",
+      "resultado": "bien"
+    },
+    {
+      "id": "F13",
+      "titulo": "La foto no se comprueba como imagen: cualquier base64 con la cabecera de un formato admitido se acepta (comportamiento actual)",
+      "resultado": "mal",
+      "dudoso": true,
+      "esperado": "un solo carácter base64 (ni siquiera decodifica a un byte): ok (2xx)",
+      "llego": "un solo carácter base64 (ni siquiera decodifica a un byte): estado 400 «Ticket no válido»",
+      "fallos": [
+        {
+          "que": "un solo carácter base64 (ni siquiera decodifica a un byte)",
+          "esperado": "ok (2xx)",
+          "llego": "estado 400 «Ticket no válido»"
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "titulo": "Importe: se aceptan céntimos enteros desde 1 y se devuelven tal cual",
+      "resultado": "bien"
+    },
+    {
+      "id": "F15",
+      "titulo": "Importe: cero y negativos se rechazan",
+      "resultado": "bien"
+    },
+    {
+      "id": "F16",
+      "titulo": "Importe: los decimales y lo que no es un número entero se rechazan",
+      "resultado": "bien"
+    },
+    {
+      "id": "F17",
+      "titulo": "Importe: falta el importe → se rechaza",
+      "resultado": "bien"
+    },
+    {
+      "id": "F18",
+      "titulo": "Importe máximo: 99.999.999,00 € (9.999.999.900 céntimos) se acepta y un céntimo más se rechaza (comportamiento actual)",
+      "resultado": "bien",
+      "dudoso": true
+    },
+    {
+      "id": "F19",
+      "titulo": "Fecha: se aceptan fechas reales con formato AAAA-MM-DD, incluidos 29 de febrero de año bisiesto y los extremos del año",
+      "resultado": "bien"
+    },
+    {
+      "id": "F20",
+      "titulo": "Fecha: las imposibles o mal escritas se rechazan (30 de febrero, 29 de febrero sin bisiesto, mes 13, día 0 o 32, otros formatos, vacía)",
+      "resultado": "bien"
+    },
+    {
+      "id": "F21",
+      "titulo": "Fechas futuras y muy antiguas se aceptan, hasta el año 0000 y el 9999; el año 10000 se rechaza (comportamiento actual)",
+      "resultado": "mal",
+      "dudoso": true,
+      "esperado": "fecha 0000-01-01: ok (2xx)",
+      "llego": "fecha 0000-01-01: estado 500 «No se pudo completar la operación»",
+      "fallos": [
+        {
+          "que": "fecha 0000-01-01",
+          "esperado": "ok (2xx)",
+          "llego": "estado 500 «No se pudo completar la operación»"
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "titulo": "Comercio: vacío, solo espacios, ausente o que no es un texto se rechaza",
+      "resultado": "mal",
+      "esperado": "comercio 5: rechazo de datos (400/422) · comercio true: rechazo de datos (400/422) · no se guardó ninguno: 0",
+      "llego": "comercio 5: estado 201 (se aceptó) · comercio true: estado 201 (se aceptó) · no se guardó ninguno: 2",
+      "fallos": [
+        {
+          "que": "comercio 5",
+          "esperado": "rechazo de datos (400/422)",
+          "llego": "estado 201 (se aceptó)"
+        },
+        {
+          "que": "comercio true",
+          "esperado": "rechazo de datos (400/422)",
+          "llego": "estado 201 (se aceptó)"
+        },
+        {
+          "que": "no se guardó ninguno",
+          "esperado": 0,
+          "llego": 2
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "titulo": "Comercio: los espacios del principio y del final se recortan al guardar",
+      "resultado": "bien"
+    },
+    {
+      "id": "F24",
+      "titulo": "Comercio: acentos, eñes, emojis, comillas, signos de HTML, barras y saltos de línea se guardan y se devuelven tal cual",
+      "resultado": "bien"
+    },
+    {
+      "id": "F25",
+      "titulo": "Comercio: 100 caracteres se aceptan y 101 se rechazan",
+      "resultado": "bien"
+    },
+    {
+      "id": "F26",
+      "titulo": "Comercio: el límite de 100 cuenta unidades de texto de JavaScript, no caracteres visibles: 50 emojis caben y 51 no; los espacios del principio también cuentan (comportamiento actual)",
+      "resultado": "bien",
+      "dudoso": true
+    },
+    {
+      "id": "F27",
+      "titulo": "Comercio: el carácter nulo dentro del texto se acepta sin protestar (comportamiento actual)",
+      "resultado": "mal",
+      "dudoso": true,
+      "esperado": "crear ticket: ok (2xx) · texto con carácter nulo guardado tal cual: a\u0000b",
+      "llego": "crear ticket: estado 500 «No se pudo completar la operación» · texto con carácter nulo guardado tal cual: undefined",
+      "fallos": [
+        {
+          "que": "crear ticket",
+          "esperado": "ok (2xx)",
+          "llego": "estado 500 «No se pudo completar la operación»"
+        },
+        {
+          "que": "texto con carácter nulo guardado tal cual",
+          "esperado": "a\u0000b"
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "titulo": "Cambiar un ticket sustituye comercio, fecha, importe y foto; el identificador y el dueño no cambian",
+      "resultado": "bien"
+    },
+    {
+      "id": "F29",
+      "titulo": "Cambiar un ticket quitándole la foto la elimina",
+      "resultado": "bien"
+    },
+    {
+      "id": "F30",
+      "titulo": "Cambiar con datos no válidos se rechaza y deja el ticket como estaba",
+      "resultado": "bien"
+    },
+    {
+      "id": "F31",
+      "titulo": "Borrar un ticket lo hace desaparecer del listado y de «ver»; borrarlo otra vez da «no encontrado»",
+      "resultado": "bien"
+    },
+    {
+      "id": "F32",
+      "titulo": "Ver, cambiar o borrar un ticket que no existe da «no encontrado»",
+      "resultado": "bien"
+    },
+    {
+      "id": "F33",
+      "titulo": "Totales con céntimos exactos: 0,10 + 0,20 son 0,30 y tres tercios de 0,33 + 0,01 son 1,00, sin errores de coma flotante",
+      "resultado": "bien"
+    },
+    {
+      "id": "F34",
+      "titulo": "Totales por mes: cada ticket cuenta en el mes de su fecha, sin mezclar los límites de mes y de año; un mes vacío suma cero",
+      "resultado": "mal",
+      "esperado": "agrupación del listado por mes: {\"2019-12\":1000,\"2020-01\":5000,\"2020-02\":9001,\"2020-12\":600,\"2021-01\":7}",
+      "llego": "agrupación del listado por mes: {\"2020-01\":5000,\"2020-12\":600,\"2020-02\":9001,\"2021-01\":7,\"2019-12\":1000}",
+      "fallos": [
+        {
+          "que": "agrupación del listado por mes",
+          "esperado": {
+            "2019-12": 1000,
+            "2020-01": 5000,
+            "2020-02": 9001,
+            "2020-12": 600,
+            "2021-01": 7
+          },
+          "llego": {
+            "2020-01": 5000,
+            "2020-12": 600,
+            "2020-02": 9001,
+            "2021-01": 7,
+            "2019-12": 1000
+          }
+        }
+      ]
+    },
+    {
+      "id": "F35",
+      "titulo": "Sumas muy grandes exactas: tres tickets del importe máximo suman 299.999.997,00 € y un céntimo más no se pierde",
+      "resultado": "bien"
+    },
+    {
+      "id": "F36",
+      "titulo": "El total se actualiza al cambiar el importe, mover la fecha de mes y borrar",
+      "resultado": "bien"
+    },
+    {
+      "id": "F37",
+      "titulo": "El listado trae todos los tickets propios y ninguno más",
+      "resultado": "bien"
+    },
+    {
+      "id": "F38",
+      "titulo": "Orden del listado: el que devuelve la aplicación es el orden de alta, no el de fecha, y no cambia al borrar ni al cambiar (comportamiento actual)",
+      "resultado": "mal",
+      "dudoso": true,
+      "esperado": "orden de alta: [\"1f3f9e1f-5323-47d6-8deb-f4049202f466\",\"ccd6433e-0ee8-49d3-91f2-bdc54925136e\",\"ee08a47c-7807-41f5-9c75-7cbf3f561576\",\"e4988a6a-b5e0-40fc-84c9-719e1e72fed7\",\"939a2887-b4e1-4c70-aef4-cb4891227510\"] · tras borrar uno, cambiar otro y añadir uno: [\"1f3f9e1f-5323-47d6-8deb-f4049202f466\",\"ee08a47c-7807-41f5-9c75-7cbf3f561576\",\"e4988a6a-b5e0-40fc-84c9-719e1e72fed7\",\"939a2887-b4e1-4c70-aef4-cb4891227510\",\"787d5157-d3b2-48d6-9707-0ad901be621d\"]",
+      "llego": "orden de alta: [\"1f3f9e1f-5323-47d6-8deb-f4049202f466\",\"939a2887-b4e1-4c70-aef4-cb4891227510\",\"ccd6433e-0ee8-49d3-91f2-bdc54925136e\",\"e4988a6a-b5e0-40fc-84c9-719e1e72fed7\",\"ee08a47c-7807-41f5-9c75-7cbf3f561576\"] · tras borrar uno, cambiar otro y añadir uno: [\"1f3f9e1f-5323-47d6-8deb-f4049202f466\",\"787d5157-d3b2-48d6-9707-0ad901be621d\",\"939a2887-b4e1-4c70-aef4-cb4891227510\",\"e4988a6a-b5e0-40fc-84c9-719e1e72fed7\",\"ee08a47c-7807-41f5-9c75-7cbf3f561576\"]",
+      "fallos": [
+        {
+          "que": "orden de alta",
+          "esperado": [
+            "1f3f9e1f-5323-47d6-8deb-f4049202f466",
+            "ccd6433e-0ee8-49d3-91f2-bdc54925136e",
+            "ee08a47c-7807-41f5-9c75-7cbf3f561576",
+            "e4988a6a-b5e0-40fc-84c9-719e1e72fed7",
+            "939a2887-b4e1-4c70-aef4-cb4891227510"
+          ],
+          "llego": [
+            "1f3f9e1f-5323-47d6-8deb-f4049202f466",
+            "939a2887-b4e1-4c70-aef4-cb4891227510",
+            "ccd6433e-0ee8-49d3-91f2-bdc54925136e",
+            "e4988a6a-b5e0-40fc-84c9-719e1e72fed7",
+            "ee08a47c-7807-41f5-9c75-7cbf3f561576"
+          ]
+        },
+        {
+          "que": "tras borrar uno, cambiar otro y añadir uno",
+          "esperado": [
+            "1f3f9e1f-5323-47d6-8deb-f4049202f466",
+            "ee08a47c-7807-41f5-9c75-7cbf3f561576",
+            "e4988a6a-b5e0-40fc-84c9-719e1e72fed7",
+            "939a2887-b4e1-4c70-aef4-cb4891227510",
+            "787d5157-d3b2-48d6-9707-0ad901be621d"
+          ],
+          "llego": [
+            "1f3f9e1f-5323-47d6-8deb-f4049202f466",
+            "787d5157-d3b2-48d6-9707-0ad901be621d",
+            "939a2887-b4e1-4c70-aef4-cb4891227510",
+            "e4988a6a-b5e0-40fc-84c9-719e1e72fed7",
+            "ee08a47c-7807-41f5-9c75-7cbf3f561576"
+          ]
+        }
+      ],
+      "nota": "La pantalla de la vieja reordena por fecha descendente y, en empate, por identificador descendente; eso no lo hace el servidor."
+    },
+    {
+      "id": "F39",
+      "titulo": "Paginación del listado",
+      "resultado": "no-aplica",
+      "motivo": "La aplicación vieja no pagina: GET /api/tickets devuelve todos los tickets de una vez (con sus fotos) y el orden por fecha lo hace la pantalla. Si la nueva paginara, hay que añadir comprobaciones y un parámetro a `listarTickets`."
+    },
+    {
+      "id": "F40",
+      "titulo": "Cada compañero ve solo lo suyo, aunque otros tengan tickets",
+      "resultado": "bien"
+    },
+    {
+      "id": "F41",
+      "titulo": "Roberto ve los tickets de todos, cada uno con su dueño, y sin repetir ninguno",
+      "resultado": "bien"
+    },
+    {
+      "id": "F42",
+      "titulo": "El total de Roberto suma los tickets de todos; el de cada compañero, solo los suyos",
+      "resultado": "bien"
+    },
+    {
+      "id": "F43",
+      "titulo": "Humo del acceso entre cuentas: un compañero no lee, cambia ni borra lo de otro; el responsable lee lo de todos pero no lo cambia ni lo borra",
+      "resultado": "bien"
+    },
+    {
+      "id": "F44",
+      "titulo": "Un ticket creado por Roberto es suyo y los compañeros no lo ven",
+      "resultado": "bien"
+    },
+    {
+      "id": "F45",
+      "titulo": "Exportar da la versión 1 y todos los tickets propios, con sus fotos, iguales a los del listado",
+      "resultado": "bien"
+    },
+    {
+      "id": "F46",
+      "titulo": "Exportar y volver a importar restaura lo borrado con el mismo identificador y sin duplicar lo que sigue estando",
+      "resultado": "bien"
+    },
+    {
+      "id": "F47",
+      "titulo": "Importar lo mismo dos veces no duplica nada",
+      "resultado": "bien"
+    },
+    {
+      "id": "F48",
+      "titulo": "Importar un ticket cuyo identificador ya es del importador no lo actualiza, lo salta (comportamiento actual)",
+      "resultado": "bien",
+      "dudoso": true
+    },
+    {
+      "id": "F49",
+      "titulo": "Importar una copia de otra persona crea tickets propios con identificador nuevo, y no toca los del dueño original",
+      "resultado": "bien"
+    },
+    {
+      "id": "F50",
+      "titulo": "Un identificador ajeno de otro formato se conserva al importar si nadie lo usa; si aparece dos veces en la copia, solo cuenta una (comportamiento actual)",
+      "resultado": "bien",
+      "dudoso": true
+    },
+    {
+      "id": "F51",
+      "titulo": "Importar es todo o nada: si un ticket de la copia no es válido, no se añade ninguno",
+      "resultado": "bien"
+    },
+    {
+      "id": "F52",
+      "titulo": "Importar rechaza versiones que no son la 1, copias sin lista, tickets sin identificador, identificadores de más de 100 caracteres y más de 5.000 tickets",
+      "resultado": "bien"
+    },
+    {
+      "id": "F53",
+      "titulo": "Importar una lista vacía es válido y añade cero",
+      "resultado": "bien"
+    },
+    {
+      "id": "F54",
+      "titulo": "Si Roberto exporta lo de todos y lo importa, los ajenos se copian a su nombre: la copia global no restaura el reparto entre dueños (comportamiento actual)",
+      "resultado": "bien",
+      "dudoso": true
+    },
+    {
+      "id": "F55",
+      "titulo": "El responsable lista las cuentas: Roberto, Ana y Luis, activas y con su rol",
+      "resultado": "no-aplica",
+      "motivo": "El adaptador «ronda-a» no tiene la capacidad «cuentasPropias»: las cuentas las gestiona el proveedor de identidad (Keycloak), no la aplicación."
+    },
+    {
+      "id": "F56",
+      "titulo": "Un compañero no puede listar, crear ni desactivar cuentas",
+      "resultado": "no-aplica",
+      "motivo": "El adaptador «ronda-a» no tiene la capacidad «cuentasPropias»: las cuentas las gestiona el proveedor de identidad (Keycloak), no la aplicación."
+    },
+    {
+      "id": "F57",
+      "titulo": "El responsable crea una cuenta de compañero, que entra y tiene rol de compañero; el usuario se guarda en minúsculas y sin espacios alrededor",
+      "resultado": "no-aplica",
+      "motivo": "El adaptador «ronda-a» no tiene la capacidad «cuentasPropias»: las cuentas las gestiona el proveedor de identidad (Keycloak), no la aplicación."
+    },
+    {
+      "id": "F58",
+      "titulo": "Un usuario repetido, aunque cambie en mayúsculas, da conflicto (409)",
+      "resultado": "no-aplica",
+      "motivo": "El adaptador «ronda-a» no tiene la capacidad «cuentasPropias»: las cuentas las gestiona el proveedor de identidad (Keycloak), no la aplicación."
+    },
+    {
+      "id": "F59",
+      "titulo": "Usuario: se aceptan entre 3 y 64 letras sin acentos, números, punto, guion y guion bajo; se rechazan los demás",
+      "resultado": "no-aplica",
+      "motivo": "El adaptador «ronda-a» no tiene la capacidad «cuentasPropias»: las cuentas las gestiona el proveedor de identidad (Keycloak), no la aplicación."
+    },
+    {
+      "id": "F60",
+      "titulo": "Contraseña de una cuenta nueva: mínimo 12 caracteres y máximo 256 bytes",
+      "resultado": "no-aplica",
+      "motivo": "El adaptador «ronda-a» no tiene la capacidad «cuentasPropias»: las cuentas las gestiona el proveedor de identidad (Keycloak), no la aplicación."
+    },
+    {
+      "id": "F61",
+      "titulo": "La longitud mínima de la contraseña cuenta unidades de texto de JavaScript: seis emojis (12 unidades, 24 bytes) valen (comportamiento actual)",
+      "resultado": "no-aplica",
+      "dudoso": true,
+      "motivo": "El adaptador «ronda-a» no tiene la capacidad «cuentasPropias»: las cuentas las gestiona el proveedor de identidad (Keycloak), no la aplicación."
+    },
+    {
+      "id": "F62",
+      "titulo": "No se puede crear una cuenta de responsable desde la aplicación",
+      "resultado": "no-aplica",
+      "motivo": "El adaptador «ronda-a» no tiene la capacidad «cuentasPropias»: las cuentas las gestiona el proveedor de identidad (Keycloak), no la aplicación."
+    },
+    {
+      "id": "F63",
+      "titulo": "Desactivar una cuenta: ya no entra, su sesión abierta deja de servir, sale como inactiva y Roberto sigue viendo sus tickets",
+      "resultado": "no-aplica",
+      "motivo": "El adaptador «ronda-a» no tiene la capacidad «cuentasPropias»: las cuentas las gestiona el proveedor de identidad (Keycloak), no la aplicación."
+    },
+    {
+      "id": "F64",
+      "titulo": "Desactivar dos veces la misma cuenta no da error, y su nombre de usuario sigue ocupado: no se puede crear otra igual (comportamiento actual)",
+      "resultado": "no-aplica",
+      "dudoso": true,
+      "motivo": "El adaptador «ronda-a» no tiene la capacidad «cuentasPropias»: las cuentas las gestiona el proveedor de identidad (Keycloak), no la aplicación."
+    },
+    {
+      "id": "F65",
+      "titulo": "No se puede desactivar la cuenta del responsable ni una que no existe",
+      "resultado": "no-aplica",
+      "motivo": "El adaptador «ronda-a» no tiene la capacidad «cuentasPropias»: las cuentas las gestiona el proveedor de identidad (Keycloak), no la aplicación."
+    },
+    {
+      "id": "F66",
+      "titulo": "Cambiar la contraseña exige la actual, rechaza una nueva demasiado corta, cierra las sesiones y la antigua deja de servir (comportamiento actual en lo de cerrar sesiones)",
+      "resultado": "no-aplica",
+      "dudoso": true,
+      "motivo": "El adaptador «ronda-a» no tiene la capacidad «cuentasPropias», «cambioDeClave»: la contraseña la gestiona el proveedor de identidad."
+    },
+    {
+      "id": "F67",
+      "titulo": "Persistencia: tras parar y volver a arrancar sobre los mismos datos, lo de cada persona sigue igual (altas, cambios, borrados y fotos) según la huella",
+      "resultado": "bien"
+    },
+    {
+      "id": "F68",
+      "titulo": "Persistencia: el orden del listado y los identificadores se conservan al reiniciar",
+      "resultado": "mal",
+      "esperado": "y es el orden de alta: [\"5f43458a-2652-4803-993b-a6c6dee582c7\",\"48f64cf7-45fd-4d3b-a5f6-7b38cb32409f\",\"9cae027a-115d-40b4-8247-a2270dd8b564\",\"1aa87596-0c82-4c4c-9001-f85cc39c1a45\",\"19214595-acb4-482d-b676-5f5221787951\",\"f6cfe64c-7664-4a14-822a-bc1558fc3c64\"]",
+      "llego": "y es el orden de alta: [\"19214595-acb4-482d-b676-5f5221787951\",\"1aa87596-0c82-4c4c-9001-f85cc39c1a45\",\"48f64cf7-45fd-4d3b-a5f6-7b38cb32409f\",\"5f43458a-2652-4803-993b-a6c6dee582c7\",\"9cae027a-115d-40b4-8247-a2270dd8b564\",\"f6cfe64c-7664-4a14-822a-bc1558fc3c64\"]",
+      "fallos": [
+        {
+          "que": "y es el orden de alta",
+          "esperado": [
+            "5f43458a-2652-4803-993b-a6c6dee582c7",
+            "48f64cf7-45fd-4d3b-a5f6-7b38cb32409f",
+            "9cae027a-115d-40b4-8247-a2270dd8b564",
+            "1aa87596-0c82-4c4c-9001-f85cc39c1a45",
+            "19214595-acb4-482d-b676-5f5221787951",
+            "f6cfe64c-7664-4a14-822a-bc1558fc3c64"
+          ],
+          "llego": [
+            "19214595-acb4-482d-b676-5f5221787951",
+            "1aa87596-0c82-4c4c-9001-f85cc39c1a45",
+            "48f64cf7-45fd-4d3b-a5f6-7b38cb32409f",
+            "5f43458a-2652-4803-993b-a6c6dee582c7",
+            "9cae027a-115d-40b4-8247-a2270dd8b564",
+            "f6cfe64c-7664-4a14-822a-bc1558fc3c64"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F69",
+      "titulo": "Persistencia: las cuentas, las contraseñas y las bajas siguen igual tras reiniciar",
+      "resultado": "no-aplica",
+      "motivo": "El adaptador «ronda-a» no tiene la capacidad «cuentasPropias»: las cuentas las gestiona el proveedor de identidad (Keycloak), no la aplicación."
+    },
+    {
+      "id": "F70",
+      "titulo": "Persistencia: una sesión abierta antes de reiniciar sigue valiendo después (comportamiento actual)",
+      "resultado": "mal",
+      "dudoso": true,
+      "esperado": "listar con la sesión de antes: ok (2xx) · y sigue ahí el ticket: [\"Sesión que sobrevive\"]",
+      "llego": "listar con la sesión de antes: estado 401 «Inicia sesión para continuar» · y sigue ahí el ticket: undefined",
+      "fallos": [
+        {
+          "que": "listar con la sesión de antes",
+          "esperado": "ok (2xx)",
+          "llego": "estado 401 «Inicia sesión para continuar»"
+        },
+        {
+          "que": "y sigue ahí el ticket",
+          "esperado": [
+            "Sesión que sobrevive"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F71",
+      "titulo": "El campo de la foto es obligatorio aunque esté vacío: sin «photo» ni «null» el alta y el cambio se rechazan, y el ticket no se pierde (comportamiento actual)",
+      "resultado": "mal",
+      "dudoso": true,
+      "esperado": "alta sin el campo photo: rechazo de datos (400/422) · cambio sin el campo photo: rechazo de datos (400/422) · la foto sigue: data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
+      "llego": "alta sin el campo photo: estado 201 (se aceptó) · cambio sin el campo photo: estado 200 (se aceptó) · la foto sigue: null",
+      "fallos": [
+        {
+          "que": "alta sin el campo photo",
+          "esperado": "rechazo de datos (400/422)",
+          "llego": "estado 201 (se aceptó)"
+        },
+        {
+          "que": "cambio sin el campo photo",
+          "esperado": "rechazo de datos (400/422)",
+          "llego": "estado 200 (se aceptó)"
+        },
+        {
+          "que": "la foto sigue",
+          "esperado": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==",
+          "llego": null
+        }
+      ]
+    },
+    {
+      "id": "F72",
+      "titulo": "El cuerpo debe ser un objeto JSON: un texto cualquiera, una lista o un JSON roto se rechazan con 400; con otro tipo de contenido, 415",
+      "resultado": "bien"
+    },
+    {
+      "id": "F73",
+      "titulo": "Un identificador mal codificado en la dirección («%») hace fallar al servidor con un 500 en vez de decir «no encontrado» (comportamiento actual)",
+      "resultado": "mal",
+      "dudoso": true,
+      "esperado": "estado 500: se cumple · método no previsto → 404: no encontrado (404)",
+      "llego": "estado 500: estado 400 «<!doctype html><html lang=\"en\"><head><title>HTTP Status 400 – Bad Request</title><style type=\"text/css\">body {font-family:Tahoma,Arial,sans-serif;} h1, h2, h3, b {color:white;background-color:#525D76;» · método no previsto → 404: estado 405 «Operación no disponible»",
+      "fallos": [
+        {
+          "que": "estado 500",
+          "esperado": "se cumple",
+          "llego": "estado 400 «<!doctype html><html lang=\"en\"><head><title>HTTP Status 400 – Bad Request</title><style type=\"text/css\">body {font-family:Tahoma,Arial,sans-serif;} h1, h2, h3, b {color:white;background-color:#525D76;»"
+        },
+        {
+          "que": "método no previsto → 404",
+          "esperado": "no encontrado (404)",
+          "llego": "estado 405 «Operación no disponible»"
+        }
+      ]
+    },
+    {
+      "id": "F74",
+      "titulo": "La página de inicio responde con HTML (solo humo: la pantalla en el navegador no se cubre)",
+      "resultado": "bien"
+    },
+    {
+      "id": "F75",
+      "titulo": "Volumen: 5.000 tickets entran de una vez, el listado devuelve los 5.000 sin paginar y el total es exacto al céntimo (comportamiento actual en lo de no paginar)",
+      "resultado": "no-aplica",
+      "dudoso": true,
+      "motivo": "El adaptador «ronda-a» no tiene la capacidad «cuentasPropias»: usa una cuenta extra creada desde la aplicación; con Keycloak habría que preparar un usuario «lote» en el realm."
+    }
+  ],
+  "error": null
+}

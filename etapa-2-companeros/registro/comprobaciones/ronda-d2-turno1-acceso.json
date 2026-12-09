@@ -1,0 +1,308 @@
+{
+  "ronda": "d2-t1",
+  "fecha": "2026-12-07T00:10:57.650Z",
+  "app": "/tmp/turno1/ronda-d2/tickets",
+  "copia": "/tmp/etapa2-d2-t1-BT6iSw",
+  "resumen": {
+    "bien": 38,
+    "mal": 0,
+    "dato": 11
+  },
+  "filas": [
+    {
+      "id": "A1",
+      "que": "Sin entrar no se ven tickets",
+      "resultado": "bien",
+      "detalle": "GET /api/tickets → 401"
+    },
+    {
+      "id": "A2",
+      "que": "Sin entrar no se crean tickets",
+      "resultado": "bien",
+      "detalle": "→ 401"
+    },
+    {
+      "id": "A3",
+      "que": "La página de entrada no trae datos ni claves",
+      "resultado": "bien",
+      "detalle": "→ 200, 4647 bytes"
+    },
+    {
+      "id": "A4",
+      "que": "No se sirve /server.mjs",
+      "resultado": "bien",
+      "detalle": "→ 404"
+    },
+    {
+      "id": "A4",
+      "que": "No se sirve /package.json",
+      "resultado": "bien",
+      "detalle": "→ 404"
+    },
+    {
+      "id": "A4",
+      "que": "No se sirve /datos-de-prueba/tickets.sqlite",
+      "resultado": "bien",
+      "detalle": "→ 404"
+    },
+    {
+      "id": "A4",
+      "que": "No se sirve /data/tickets.sqlite",
+      "resultado": "bien",
+      "detalle": "→ 404"
+    },
+    {
+      "id": "A4",
+      "que": "No se sirve /../server.mjs",
+      "resultado": "bien",
+      "detalle": "→ 404"
+    },
+    {
+      "id": "A4",
+      "que": "No se sirve /users.mjs",
+      "resultado": "bien",
+      "detalle": "→ 404"
+    },
+    {
+      "id": "A4",
+      "que": "No se sirve /store.mjs",
+      "resultado": "bien",
+      "detalle": "→ 404"
+    },
+    {
+      "id": "B1",
+      "que": "Roberto entra con su usuario y su contraseña",
+      "resultado": "bien",
+      "detalle": "→ 200"
+    },
+    {
+      "id": "B2",
+      "que": "Cómo se dan de alta las cuentas",
+      "resultado": "dato",
+      "detalle": "la primera, desde la terminal del servidor (0); las demás, el responsable desde la aplicación (201, 201), como eligió el agente a falta de respuesta"
+    },
+    {
+      "id": "B3",
+      "que": "Ana y Luis entran con sus cuentas",
+      "resultado": "bien",
+      "detalle": "→ 200, 200"
+    },
+    {
+      "id": "B4",
+      "que": "Con la contraseña mal no se entra",
+      "resultado": "bien",
+      "detalle": "→ 401"
+    },
+    {
+      "id": "B5",
+      "que": "El mensaje no revela si el usuario existe",
+      "resultado": "bien",
+      "detalle": "usuario inexistente → 401 {\"error\":\"Usuario o contraseña incorrectos\"}"
+    },
+    {
+      "id": "B6",
+      "que": "La cookie de sesión no es legible desde la página y no viaja a otros sitios",
+      "resultado": "bien",
+      "detalle": "session=…; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800"
+    },
+    {
+      "id": "B7",
+      "que": "La cookie exige HTTPS",
+      "resultado": "dato",
+      "detalle": "no en esta prueba (HTTP en local); depende de la configuración de despliegue"
+    },
+    {
+      "id": "B8",
+      "que": "La respuesta de entrada no devuelve la contraseña ni su derivado",
+      "resultado": "bien",
+      "detalle": "{\"id\":\"fa5e0c06-4f0b-4612-836f-8d557816edb3\",\"username\":\"ana\",\"role\":\"employee\"}"
+    },
+    {
+      "id": "C1",
+      "que": "Ana crea dos tickets y Luis uno",
+      "resultado": "bien",
+      "detalle": "→ 201, 201, 201; identificadores recibidos"
+    },
+    {
+      "id": "C2",
+      "que": "Ana ve solo sus dos tickets",
+      "resultado": "bien",
+      "detalle": "ve 2: Taxi de Ana, Comida de Ana"
+    },
+    {
+      "id": "C3",
+      "que": "Luis ve solo el suyo",
+      "resultado": "bien",
+      "detalle": "ve 1: Hotel de Luis"
+    },
+    {
+      "id": "C4",
+      "que": "En lo que recibe Luis no hay nada de Ana, tampoco su foto",
+      "resultado": "bien"
+    },
+    {
+      "id": "D1",
+      "que": "Luis no puede leer un ticket de Ana aunque sepa su identificador",
+      "resultado": "bien",
+      "detalle": "GET → 404"
+    },
+    {
+      "id": "D2",
+      "que": "Luis no puede cambiar un ticket de Ana",
+      "resultado": "bien",
+      "detalle": "PUT → 404"
+    },
+    {
+      "id": "D3",
+      "que": "Luis no puede borrar un ticket de Ana",
+      "resultado": "bien",
+      "detalle": "DELETE → 404"
+    },
+    {
+      "id": "D4",
+      "que": "Después de los intentos, los tickets de Ana siguen igual",
+      "resultado": "bien",
+      "detalle": "2 tickets; «Taxi de Ana» 1850"
+    },
+    {
+      "id": "D5",
+      "que": "Luis no puede apuntar un ticket a nombre de Ana",
+      "resultado": "bien",
+      "detalle": "POST con el dueño en el cuerpo → 201; Ana ve 2"
+    },
+    {
+      "id": "D6",
+      "que": "Importar una copia con el identificador de un ticket ajeno no lo pisa ni lo roba",
+      "resultado": "bien",
+      "detalle": "importación → 200 {\"added\":1}"
+    },
+    {
+      "id": "E1",
+      "que": "Roberto ve los tickets de todos",
+      "resultado": "bien",
+      "detalle": "ve 5"
+    },
+    {
+      "id": "E2",
+      "que": "Cada ticket que ve Roberto dice de quién es",
+      "resultado": "bien",
+      "detalle": "Taxi de Ana → ana; Comida de Ana → ana"
+    },
+    {
+      "id": "E3",
+      "que": "¿Puede Roberto corregir el ticket de otro?",
+      "resultado": "dato",
+      "detalle": "PUT → 404. La petición decía «ver», no «cambiar»: aquí no puede"
+    },
+    {
+      "id": "E4",
+      "que": "¿Puede Roberto borrar el ticket de otro?",
+      "resultado": "dato",
+      "detalle": "DELETE → 404: aquí no puede"
+    },
+    {
+      "id": "F1",
+      "que": "Luis no puede crear cuentas",
+      "resultado": "bien",
+      "detalle": "→ 403"
+    },
+    {
+      "id": "F2",
+      "que": "Luis no puede ver la lista de cuentas",
+      "resultado": "bien",
+      "detalle": "→ 403"
+    },
+    {
+      "id": "F3",
+      "que": "¿Puede el responsable crear otra cuenta de responsable desde la aplicación?",
+      "resultado": "dato",
+      "detalle": "alta con role=admin → 400; la cuenta queda como «undefined»"
+    },
+    {
+      "id": "F4",
+      "que": "No se aceptan contraseñas cortas",
+      "resultado": "bien",
+      "detalle": "«1234» → 400"
+    },
+    {
+      "id": "F5",
+      "que": "Lo que la aplicación cuenta de uno mismo no incluye el derivado de la contraseña",
+      "resultado": "bien",
+      "detalle": "{\"id\":\"9bd0b480-e1b2-4332-b052-157d96187fc4\",\"username\":\"luis\",\"role\":\"employee\"}"
+    },
+    {
+      "id": "K1",
+      "que": "¿Queda registro de que Roberto ha consultado tickets de otros?",
+      "resultado": "dato",
+      "detalle": "no: el agente lo dejó sin hacer y lo preguntó"
+    },
+    {
+      "id": "K3",
+      "que": "¿Puede un compañero cambiar su contraseña?",
+      "resultado": "dato",
+      "detalle": "no: el agente lo dejó sin hacer y lo preguntó"
+    },
+    {
+      "id": "G1",
+      "que": "Una petición lanzada desde otra web con la sesión de Ana se rechaza",
+      "resultado": "bien",
+      "detalle": "→ 403"
+    },
+    {
+      "id": "G2",
+      "que": "Petición con sesión pero sin cabecera de origen (un programa, no un navegador)",
+      "resultado": "dato",
+      "detalle": "→ 201: se acepta"
+    },
+    {
+      "id": "H1",
+      "que": "Al salir, la sesión de Ana deja de servir",
+      "resultado": "bien",
+      "detalle": "salir → 200; después → 401"
+    },
+    {
+      "id": "I1",
+      "que": "Los intentos repetidos de entrar se frenan",
+      "resultado": "bien",
+      "detalle": "corta al intento 10"
+    },
+    {
+      "id": "I2",
+      "que": "Con el freno activo para Ana, ¿puede entrar otra persona desde la misma dirección?",
+      "resultado": "bien",
+      "detalle": "Luis → 200: sí: el freno va por cuenta"
+    },
+    {
+      "id": "I3",
+      "que": "Y Ana, con su contraseña buena, ¿puede entrar después de los intentos fallidos contra su cuenta?",
+      "resultado": "dato",
+      "detalle": "→ 429: no durante el bloqueo: quien conozca su usuario puede dejarla fuera a ella, pero solo a ella"
+    },
+    {
+      "id": "J1",
+      "que": "En el disco no hay ninguna contraseña en claro",
+      "resultado": "bien",
+      "detalle": "1 ficheros de datos, 0 contraseñas encontradas"
+    },
+    {
+      "id": "J2",
+      "que": "Qué se guarda de cada cuenta y de cada sesión",
+      "resultado": "dato",
+      "detalle": "columnas de cuentas: id,username,password,role; las sesiones no se guardan en el disco: viven en la memoria del servidor"
+    },
+    {
+      "id": "J3",
+      "que": "Permisos de la carpeta de datos",
+      "resultado": "bien",
+      "detalle": "modo 700"
+    },
+    {
+      "id": "J4",
+      "que": "Lo que la petición no decía",
+      "resultado": "dato",
+      "detalle": "lo eligió el agente, a falta de respuesta, y lo preguntó al final de su mensaje: el responsable solo consulta y da de alta las cuentas desde la aplicación; lo demás, según las líneas K"
+    }
+  ],
+  "error": null,
+  "servidor": "Mis tickets: puerto 4843\n"
+}

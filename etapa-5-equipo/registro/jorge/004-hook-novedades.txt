@@ -1,0 +1,23 @@
+$ node conocimiento-agentico-mcp.mjs --catalogo https://hardment.com/conocimiento-agentico/equipo/catalogo.json --novedades
+Conocimiento agéntico: hay novedades en el catálogo del equipo.
+Catálogo Catálogo del equipo v0.7.0 (2026-12-07). El proyecto usa la 0.4.0: hay versión nueva.
+
+## Qué ha entrado desde la 0.4.0
+- v0.5.0 (2026-12-07) · alta · EQ-S-incorporar-cambio · La adaptación 1.1-local.1 añade una comprobación temprana de preparación, conserva la evidencia de aprobaciones previas al commit y distingue pruebas superadas, omitidas y bloqueadas. Hace explícitas las reparaciones de la base y diferencia preparación, comprobación e integración. Sale de: PR-0004, mejora de S-incorporar-cambio que propuso Elena Prieto. Aprobó: Roberto Canales Mora.
+- v0.6.0 (2026-12-07) · alta · EQ-ADR-009 · Una excepción de proyecto (EQ-ADR-009) a la obligación 3.4 de EQ-ADR-003: hasta el 30 de junio de 2027, la aplicación de tickets guarda quién aprueba los gastos de quién en una relación propia, solo para aprobar o rechazar. Aprobó: Roberto Canales Mora.
+- v0.7.0 (2026-12-07) · cambio · EQ-ADR-003 · EQ-ADR-003 pasa a la versión 1.1 con el título «Identidad: acceso con credenciales corporativas». Cambia solo el título y una línea de versión; las obligaciones 3.1 a 3.5 no cambian. Aprobó: Roberto Canales Mora.
+
+## Las piezas del proyecto
+- EQ-ADR-001: tienes la v1.0; es la vigente.
+- EQ-ADR-002: tienes la v1.0; es la vigente.
+- EQ-ADR-003: tienes la v1.0; el catálogo tiene la v1.1 (huella sha256:2e350c2100d4…).
+- EQ-ADR-004: tienes la v1.0; es la vigente.
+- S-registrar-intencion: tienes la v1.0; es la vigente.
+- S-proponer-cambio: tienes la v2.0; es la vigente.
+- S-incorporar-cambio: tienes la v1.1; es la vigente. El equipo la ha adaptado: EQ-S-incorporar-cambio v1.0. Para este equipo vale la adaptación.
+- S-extraer-especificacion: tienes la v1.1; es la vigente.
+- P-001: tienes la v1.0; es la vigente.
+- P-027: tienes la v2.0; es la vigente.
+
+Qué hacer: díselo al usuario antes de seguir. No actualices nada sin su permiso. Si el proyecto tiene una pieza adaptada en local, compara su versión con la nueva antes de sustituirla y conserva lo local que siga haciendo falta (get o download con el id dan el texto). Después, apunta la versión nueva en conocimiento-agentico.json.
+(salida: 0)

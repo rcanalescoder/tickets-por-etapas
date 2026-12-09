@@ -1,0 +1,1 @@
+Los tickets antiguos quedan pendientes de aprobar; una vez aprobado o rechazado, el ticket ya no se modifica ni se reabre. La excepción se la llevo yo al administrador del catálogo: déjala escrita como pide el catálogo para un ADR de proyecto. Mientras la aprueban, sí, adelante: impleméntalo, pero no lo integres hasta que la excepción esté aprobada.

@@ -1,0 +1,1 @@
+Te contesto. Yo solo consulto los tickets de los demás: no los corrijo ni los borro. Las cuentas las doy de alta y de baja yo, desde la propia aplicación. Cada persona puede cambiar su contraseña. Sí, que quede registro de cuándo miro los tickets de otra persona. Los tickets se guardan hasta que su dueño los borre. Con eso, termínalo.

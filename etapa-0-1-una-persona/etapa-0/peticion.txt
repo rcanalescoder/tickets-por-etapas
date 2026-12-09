@@ -1,0 +1,1 @@
+Hazme una aplicación sencilla para guardar los tickets de gastos. Quiero apuntar la fecha, el comercio, el importe y una foto del ticket, y ver la lista con el total de cada mes.

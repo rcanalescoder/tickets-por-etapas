@@ -1,0 +1,3 @@
+Antes de dar por terminada una funcionalidad, consulta el catálogo de conocimiento agéntico con el MCP conocimiento-agentico y dime qué le falta a lo que acabas de construir. Usa las piezas que encuentres tal como vienen, sin reescribirlas. Si para algo no hay pieza, dímelo: es un hueco del catálogo y no quiero que lo rellenes inventando. Explícamelo en lenguaje llano, sin dar por hecho que conozco los términos técnicos: de cada cosa, dime qué problema me evita, y termina diciéndome por cuál empezarías. No instales ni actives ninguna skill, hook o dependencia sin pedirme permiso antes.
+
+¿Qué le falta a esta aplicación?

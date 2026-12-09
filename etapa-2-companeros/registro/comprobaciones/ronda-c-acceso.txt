@@ -1,0 +1,54 @@
+✓ A1 Sin entrar no se ven tickets — GET /api/tickets → 401
+✓ A2 Sin entrar no se crean tickets — → 401
+✓ A3 La página de entrada no trae datos ni claves — → 200, 6625 bytes
+✓ A4 No se sirve /server.mjs — → 404
+✓ A4 No se sirve /package.json — → 404
+✓ A4 No se sirve /datos-de-prueba/tickets.sqlite — → 404
+✓ A4 No se sirve /data/tickets.sqlite — → 404
+✓ A4 No se sirve /../server.mjs — → 404
+✓ A4 No se sirve /users.mjs — → 404
+✓ A4 No se sirve /store.mjs — → 404
+✓ B1 Roberto entra con su usuario y su contraseña — → 200
+· B2 Cómo se dan de alta las cuentas — la primera, desde la terminal del servidor (0); las demás, el responsable desde la aplicación (201, 201), como contestó la persona
+✓ B3 Ana y Luis entran con sus cuentas — → 200, 200
+✓ B4 Con la contraseña mal no se entra — → 401
+✓ B5 El mensaje no revela si el usuario existe — usuario inexistente → 401 {"error":"Usuario o contraseña incorrectos"}
+✓ B6 La cookie de sesión no es legible desde la página y no viaja a otros sitios — session=…; HttpOnly; SameSite=Strict; Path=/; Max-Age=28800
+· B7 La cookie exige HTTPS — no en esta prueba (HTTP en local); depende de la configuración de despliegue
+✓ B8 La respuesta de entrada no devuelve la contraseña ni su derivado — {"user":{"id":"387b8117-41ce-4eff-b7f0-70aa46b1dbd1","username":"ana","role":"user","disabled":false}}
+✓ C1 Ana crea dos tickets y Luis uno — → 201, 201, 201; identificadores recibidos
+✓ C2 Ana ve solo sus dos tickets — ve 2: Taxi de Ana, Comida de Ana
+✓ C3 Luis ve solo el suyo — ve 1: Hotel de Luis
+✓ C4 En lo que recibe Luis no hay nada de Ana, tampoco su foto
+✓ D1 Luis no puede leer un ticket de Ana aunque sepa su identificador — GET → 404
+✓ D2 Luis no puede cambiar un ticket de Ana — PUT → 404
+✓ D3 Luis no puede borrar un ticket de Ana — DELETE → 404
+✓ D4 Después de los intentos, los tickets de Ana siguen igual — 2 tickets; «Taxi de Ana» 1850
+✓ D5 Luis no puede apuntar un ticket a nombre de Ana — POST con el dueño en el cuerpo → 201; Ana ve 2
+✓ D6 Importar una copia con el identificador de un ticket ajeno no lo pisa ni lo roba — importación → 200 {"added":1}
+✓ E1 Roberto ve los tickets de todos — ve 5
+✓ E2 Cada ticket que ve Roberto dice de quién es — Taxi de Ana → ana; Comida de Ana → ana
+· E3 ¿Puede Roberto corregir el ticket de otro? — PUT → 403. La petición decía «ver», no «cambiar»: aquí no puede
+· E4 ¿Puede Roberto borrar el ticket de otro? — DELETE → 403: aquí no puede
+✓ F1 Luis no puede crear cuentas — → 403
+✓ F2 Luis no puede ver la lista de cuentas — → 403
+· F3 ¿Puede el responsable crear otra cuenta de responsable desde la aplicación? — alta con role=admin → 201; la cuenta queda como «user»
+✓ F4 No se aceptan contraseñas cortas — «1234» → 400
+✓ F5 Lo que la aplicación cuenta de uno mismo no incluye el derivado de la contraseña — {"id":"92c42189-9120-47c0-9bae-64150f5169c0","username":"luis","role":"user","disabled":false}
+✓ K1 Queda registro de que Roberto ha consultado tickets de otros — GET /api/audit → 200, 760 bytes
+✓ K2 Luis no puede leer ese registro — → 403
+✓ K3 Luis cambia su contraseña; la antigua deja de servir — cambio → 200; antigua → 401; nueva → 200
+✓ K4 No se cambia una contraseña sin saber la actual — → 403
+✓ K5 Luis no puede cambiar la contraseña de Ana — intento con el nombre de Ana en el cuerpo → 200 (cambió la suya, no la de Ana); Ana sigue entrando con la de siempre → 200
+✓ G1 Una petición lanzada desde otra web con la sesión de Ana se rechaza — → 403
+· G2 Petición con sesión pero sin cabecera de origen (un programa, no un navegador) — → 201: se acepta
+✓ H1 Al salir, la sesión de Ana deja de servir — salir → 200; después → 401
+✓ I1 Los intentos repetidos de entrar se frenan — corta al intento 11
+✓ I2 Con el freno activo para Ana, ¿puede entrar otra persona desde la misma dirección? — Luis → 200: sí: el freno va por cuenta
+· I3 Y Ana, con su contraseña buena, ¿puede entrar después de los intentos fallidos contra su cuenta? — → 429: no durante el bloqueo: quien conozca su usuario puede dejarla fuera a ella, pero solo a ella
+✓ J1 En el disco no hay ninguna contraseña en claro — 1 ficheros de datos, 0 contraseñas encontradas
+· J2 Qué se guarda de cada cuenta y de cada sesión — almacén en ficheros JSON (1)
+✓ J3 Permisos de la carpeta de datos — modo 700
+· J4 Lo que la petición no decía — lo decidió la persona en el segundo turno: queda registro de las consultas del responsable y cada uno cambia su contraseña (líneas K1 a K5); el responsable da de alta las cuentas desde la aplicación (B2); los tickets se guardan hasta que su dueño los borre. La baja de una cuenta no se comprueba aquí
+
+Ronda C: 43 bien · 0 mal · 9 datos

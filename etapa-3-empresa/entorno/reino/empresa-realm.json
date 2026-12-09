@@ -1,0 +1,116 @@
+{
+  "realm": "empresa",
+  "enabled": true,
+  "displayName": "Empresa (ejemplo)",
+  "sslRequired": "none",
+  "registrationAllowed": false,
+  "roles": {
+    "realm": [
+      {
+        "name": "gastos-todos",
+        "description": "Ve los gastos de todas las personas"
+      },
+      {
+        "name": "gastos-propios",
+        "description": "Ve solo sus propios gastos"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "tickets",
+      "name": "Tickets de gastos",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "secreto-tickets-prueba-2026",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "implicitFlowEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:8080/*",
+        "http://127.0.0.1:8080/*"
+      ],
+      "webOrigins": [
+        "+"
+      ],
+      "fullScopeAllowed": true,
+      "protocolMappers": [
+        {
+          "name": "roles-de-reino",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-realm-role-mapper",
+          "consentRequired": false,
+          "config": {
+            "claim.name": "roles",
+            "multivalued": "true",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true",
+            "introspection.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "roberto",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "roberto@empresa.example",
+      "firstName": "Roberto",
+      "lastName": "Ejemplo",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "prueba-Roberto-2026!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "gastos-todos",
+        "gastos-propios"
+      ]
+    },
+    {
+      "username": "ana",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "ana@empresa.example",
+      "firstName": "Ana",
+      "lastName": "Ejemplo",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "prueba-Ana-2026-xyz!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "gastos-propios"
+      ]
+    },
+    {
+      "username": "luis",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "luis@empresa.example",
+      "firstName": "Luis",
+      "lastName": "Ejemplo",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "prueba-Luis-2026-xy!",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "gastos-propios"
+      ]
+    }
+  ]
+}

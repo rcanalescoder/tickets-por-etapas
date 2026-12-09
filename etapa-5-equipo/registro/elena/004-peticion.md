@@ -1,0 +1,1 @@
+Antes de cerrar: mirando lo que ha pasado en este cambio, ¿qué le ha faltado a la skill que usamos para incorporarlo? Si hay algo que nos haya hecho falta de verdad, adáptala aquí en el proyecto y dime qué has cambiado y por qué.

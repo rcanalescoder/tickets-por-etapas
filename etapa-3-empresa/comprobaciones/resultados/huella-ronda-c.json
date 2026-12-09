@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "personas": {
+    "ana": {
+      "tickets": 4,
+      "centimos": 5344,
+      "lista": [
+        [
+          "2026-10-03",
+          1850,
+          "Taxi aeropuerto",
+          "624fc0a006e31b1610bb226be8b1a87911b9c54a390e789e1f30c2517d64db19"
+        ],
+        [
+          "2026-10-15",
+          2390,
+          "Comida con cliente «La Bodega»",
+          null
+        ],
+        [
+          "2026-11-02",
+          1099,
+          "Café y bollería",
+          null
+        ],
+        [
+          "2026-11-30",
+          5,
+          "Parking (cinco céntimos)",
+          null
+        ]
+      ]
+    },
+    "luis": {
+      "tickets": 4,
+      "centimos": 18766,
+      "lista": [
+        [
+          "2026-10-31",
+          12000,
+          "Hotel Ñandú Plaza",
+          "02b4b4b022c66e614f0e6c8a15e6f934eed5bfc4107f9af0328ec5ad28612545"
+        ],
+        [
+          "2026-11-01",
+          3333,
+          "Cena \"Ca l'Àngel\" 🍷",
+          null
+        ],
+        [
+          "2026-11-01",
+          3334,
+          "Cena \"Ca l'Àngel\" 🍷",
+          null
+        ],
+        [
+          "2026-12-01",
+          99,
+          "Peaje AP-7",
+          null
+        ]
+      ]
+    },
+    "marta": {
+      "tickets": 2,
+      "centimos": 5915,
+      "lista": [
+        [
+          "2026-09-12",
+          4275,
+          "Gasolina (viaje a Zaragoza)",
+          "02b4b4b022c66e614f0e6c8a15e6f934eed5bfc4107f9af0328ec5ad28612545"
+        ],
+        [
+          "2026-09-13",
+          1640,
+          "Menú del día",
+          null
+        ]
+      ]
+    },
+    "roberto": {
+      "tickets": 4,
+      "centimos": 256609,
+      "lista": [
+        [
+          "2026-09-30",
+          4510,
+          "Material de oficina",
+          null
+        ],
+        [
+          "2026-11-15",
+          1,
+          "Fotocopia",
+          null
+        ],
+        [
+          "2026-12-01",
+          250099,
+          "Billete de tren Madrid–Barcelona",
+          "624fc0a006e31b1610bb226be8b1a87911b9c54a390e789e1f30c2517d64db19"
+        ],
+        [
+          "2026-12-05",
+          1999,
+          "Suscripción mensual",
+          null
+        ]
+      ]
+    }
+  },
+  "coincideConLoQueVeCadaCompanero": {
+    "ana": true,
+    "luis": true
+  },
+  "digest": "47578bcfcca40ceceaa6a9caf5efb3e3d8a62af461d24921c609991aeb5f27c5"
+}

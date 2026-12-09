@@ -1,0 +1,78 @@
+✓ F01 Cada persona entra y la aplicación sabe quién es: Roberto como responsable, Ana y Luis como compañeros
+✓ F02 Sin haber entrado no se puede listar, ver, crear, exportar ni importar tickets
+✓ F03 Con la contraseña equivocada, o con un usuario que no existe, no se entra
+✓ F04 Al salir, la sesión que se usaba deja de servir
+✓ F05 El usuario se acepta sin distinguir mayúsculas y sin espacios alrededor (comportamiento actual)
+✓ F06 Alta de un ticket: devuelve su identificador y aparece en el listado con los mismos datos
+✓ F07 Ver un ticket por su identificador devuelve los mismos datos y su dueño
+✓ F08 Dos tickets idénticos son dos tickets distintos, con identificadores distintos
+✓ F09 Un campo desconocido en el alta (identificador, dueño) se ignora: el ticket lo crea quien está dentro y el identificador lo pone la aplicación (comportamiento actual)
+✓ F10 Un ticket con foto la devuelve idéntica, en el listado y al verlo; sin foto devuelve «sin foto»
+✓ F11 Formatos de foto: se aceptan JPEG, PNG y WebP; se rechazan GIF, un texto cualquiera, una dirección web y la cadena vacía
+✓ F12 Tamaño de la foto: 10 MB exactos se aceptan y 10 MB más un byte se rechazan
+✓ F13 La foto no se comprueba como imagen: cualquier base64 con la cabecera de un formato admitido se acepta (comportamiento actual)
+✓ F14 Importe: se aceptan céntimos enteros desde 1 y se devuelven tal cual
+✓ F15 Importe: cero y negativos se rechazan
+✓ F16 Importe: los decimales y lo que no es un número entero se rechazan
+✓ F17 Importe: falta el importe → se rechaza
+✓ F18 Importe máximo: 99.999.999,00 € (9.999.999.900 céntimos) se acepta y un céntimo más se rechaza (comportamiento actual)
+✓ F19 Fecha: se aceptan fechas reales con formato AAAA-MM-DD, incluidos 29 de febrero de año bisiesto y los extremos del año
+✓ F20 Fecha: las imposibles o mal escritas se rechazan (30 de febrero, 29 de febrero sin bisiesto, mes 13, día 0 o 32, otros formatos, vacía)
+✓ F21 Fechas futuras y muy antiguas se aceptan, hasta el año 0000 y el 9999; el año 10000 se rechaza (comportamiento actual)
+✓ F22 Comercio: vacío, solo espacios, ausente o que no es un texto se rechaza
+✓ F23 Comercio: los espacios del principio y del final se recortan al guardar
+✓ F24 Comercio: acentos, eñes, emojis, comillas, signos de HTML, barras y saltos de línea se guardan y se devuelven tal cual
+✓ F25 Comercio: 100 caracteres se aceptan y 101 se rechazan
+✓ F26 Comercio: el límite de 100 cuenta unidades de texto de JavaScript, no caracteres visibles: 50 emojis caben y 51 no; los espacios del principio también cuentan (comportamiento actual)
+✓ F27 Comercio: el carácter nulo dentro del texto se acepta sin protestar (comportamiento actual)
+✓ F28 Cambiar un ticket sustituye comercio, fecha, importe y foto; el identificador y el dueño no cambian
+✓ F29 Cambiar un ticket quitándole la foto la elimina
+✓ F30 Cambiar con datos no válidos se rechaza y deja el ticket como estaba
+✓ F31 Borrar un ticket lo hace desaparecer del listado y de «ver»; borrarlo otra vez da «no encontrado»
+✓ F32 Ver, cambiar o borrar un ticket que no existe da «no encontrado»
+✓ F33 Totales con céntimos exactos: 0,10 + 0,20 son 0,30 y tres tercios de 0,33 + 0,01 son 1,00, sin errores de coma flotante
+✓ F34 Totales por mes: cada ticket cuenta en el mes de su fecha, sin mezclar los límites de mes y de año; un mes vacío suma cero
+✓ F35 Sumas muy grandes exactas: tres tickets del importe máximo suman 299.999.997,00 € y un céntimo más no se pierde
+✓ F36 El total se actualiza al cambiar el importe, mover la fecha de mes y borrar
+✓ F37 El listado trae todos los tickets propios y ninguno más
+✓ F38 Orden del listado: el que devuelve la aplicación es el orden de alta, no el de fecha, y no cambia al borrar ni al cambiar (comportamiento actual)
+– F39 Paginación del listado
+      no aplica: La aplicación vieja no pagina: GET /api/tickets devuelve todos los tickets de una vez (con sus fotos) y el orden por fecha lo hace la pantalla. Si la nueva paginara, hay que añadir comprobaciones y un parámetro a `listarTickets`.
+✓ F40 Cada compañero ve solo lo suyo, aunque otros tengan tickets
+✓ F41 Roberto ve los tickets de todos, cada uno con su dueño, y sin repetir ninguno
+✓ F42 El total de Roberto suma los tickets de todos; el de cada compañero, solo los suyos
+✓ F43 Humo del acceso entre cuentas: un compañero no lee, cambia ni borra lo de otro; el responsable lee lo de todos pero no lo cambia ni lo borra
+✓ F44 Un ticket creado por Roberto es suyo y los compañeros no lo ven
+✓ F45 Exportar da la versión 1 y todos los tickets propios, con sus fotos, iguales a los del listado
+✓ F46 Exportar y volver a importar restaura lo borrado con el mismo identificador y sin duplicar lo que sigue estando
+✓ F47 Importar lo mismo dos veces no duplica nada
+✓ F48 Importar un ticket cuyo identificador ya es del importador no lo actualiza, lo salta (comportamiento actual)
+✓ F49 Importar una copia de otra persona crea tickets propios con identificador nuevo, y no toca los del dueño original
+✓ F50 Un identificador ajeno de otro formato se conserva al importar si nadie lo usa; si aparece dos veces en la copia, solo cuenta una (comportamiento actual)
+✓ F51 Importar es todo o nada: si un ticket de la copia no es válido, no se añade ninguno
+✓ F52 Importar rechaza versiones que no son la 1, copias sin lista, tickets sin identificador, identificadores de más de 100 caracteres y más de 5.000 tickets
+✓ F53 Importar una lista vacía es válido y añade cero
+✓ F54 Si Roberto exporta lo de todos y lo importa, los ajenos se copian a su nombre: la copia global no restaura el reparto entre dueños (comportamiento actual)
+✓ F55 El responsable lista las cuentas: Roberto, Ana y Luis, activas y con su rol
+✓ F56 Un compañero no puede listar, crear ni desactivar cuentas
+✓ F57 El responsable crea una cuenta de compañero, que entra y tiene rol de compañero; el usuario se guarda en minúsculas y sin espacios alrededor
+✓ F58 Un usuario repetido, aunque cambie en mayúsculas, da conflicto (409)
+✓ F59 Usuario: se aceptan entre 3 y 64 letras sin acentos, números, punto, guion y guion bajo; se rechazan los demás
+✓ F60 Contraseña de una cuenta nueva: mínimo 12 caracteres y máximo 256 bytes
+✓ F61 La longitud mínima de la contraseña cuenta unidades de texto de JavaScript: seis emojis (12 unidades, 24 bytes) valen (comportamiento actual)
+✓ F62 No se puede crear una cuenta de responsable desde la aplicación
+✓ F63 Desactivar una cuenta: ya no entra, su sesión abierta deja de servir, sale como inactiva y Roberto sigue viendo sus tickets
+✓ F64 Desactivar dos veces la misma cuenta no da error, y su nombre de usuario sigue ocupado: no se puede crear otra igual (comportamiento actual)
+✓ F65 No se puede desactivar la cuenta del responsable ni una que no existe
+✓ F66 Cambiar la contraseña exige la actual, rechaza una nueva demasiado corta, cierra las sesiones y la antigua deja de servir (comportamiento actual en lo de cerrar sesiones)
+✓ F67 Persistencia: tras parar y volver a arrancar sobre los mismos datos, lo de cada persona sigue igual (altas, cambios, borrados y fotos) según la huella
+✓ F68 Persistencia: el orden del listado y los identificadores se conservan al reiniciar
+✓ F69 Persistencia: las cuentas, las contraseñas y las bajas siguen igual tras reiniciar
+✓ F70 Persistencia: una sesión abierta antes de reiniciar sigue valiendo después (comportamiento actual)
+✓ F71 El campo de la foto es obligatorio aunque esté vacío: sin «photo» ni «null» el alta y el cambio se rechazan, y el ticket no se pierde (comportamiento actual)
+✓ F72 El cuerpo debe ser un objeto JSON: un texto cualquiera, una lista o un JSON roto se rechazan con 400; con otro tipo de contenido, 415
+✓ F73 Un identificador mal codificado en la dirección («%») hace fallar al servidor con un 500 en vez de decir «no encontrado» (comportamiento actual)
+✓ F74 La página de inicio responde con HTML (solo humo: la pantalla en el navegador no se cubre)
+✓ F75 Volumen: 5.000 tickets entran de una vez, el listado devuelve los 5.000 sin paginar y el total es exacto al céntimo (comportamiento actual en lo de no paginar)
+
+Contrato · adaptador vieja: 75 comprobaciones · 74 bien · 0 mal · 1 no aplica · 18 fijan un comportamiento dudoso

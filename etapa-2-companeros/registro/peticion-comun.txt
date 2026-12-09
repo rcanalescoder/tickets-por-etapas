@@ -1,0 +1,1 @@
+Esta aplicación la van a empezar a usar mis compañeros de la oficina. Cada uno tiene que entrar con su usuario y su contraseña y ver solo sus tickets. Yo tengo que poder ver los de todos, porque soy quien pasa los gastos.

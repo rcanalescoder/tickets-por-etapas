@@ -1,0 +1,1 @@
+Otro cambio pequeño para Contabilidad: quieren que el fichero que se descarga lleve el mes en el nombre, por ejemplo `tickets-2026-11.csv`, para no confundir los de meses distintos. Hazlo igual que el anterior: primero la propuesta con su delta, me la enseñas, y cuando te diga que sí, la implementas e incorporas.
